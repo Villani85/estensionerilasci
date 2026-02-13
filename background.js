@@ -1,6 +1,29 @@
 
 let sfHost;
 
+function safeRuntimeSendMessage(message) {
+  const isMissingReceiverError = error => {
+    const errorMessage = typeof error === "string" ? error : error?.message;
+    return typeof errorMessage === "string"
+      && errorMessage.includes("Could not establish connection. Receiving end does not exist.");
+  };
+
+  try {
+    const maybePromise = chrome.runtime.sendMessage(message);
+    if (maybePromise && typeof maybePromise.catch === "function") {
+      maybePromise.catch(error => {
+        if (!isMissingReceiverError(error)) {
+          console.error("chrome.runtime.sendMessage failed:", error);
+        }
+      });
+    }
+  } catch (error) {
+    if (!isMissingReceiverError(error)) {
+      console.error("chrome.runtime.sendMessage failed:", error);
+    }
+  }
+}
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   // Perform cookie operations in the background page, because not all foreground pages have access to the cookie API.
   // Firefox does not support incognito split mode, so we use sender.tab.cookieStoreId to select the right cookie store.
@@ -59,7 +82,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   return false;
 });
 chrome.action.onClicked.addListener(() => {
-  chrome.runtime.sendMessage({
+  safeRuntimeSendMessage({
     msg: "shortcut_pressed", sfHost, command: "open-popup"
   });
 });
@@ -82,7 +105,7 @@ chrome.commands?.onCommand.addListener((command) => {
     });
 
   } else if (command.startsWith("open-")){
-    chrome.runtime.sendMessage({
+    safeRuntimeSendMessage({
       msg: "shortcut_pressed", command, sfHost
     });
   } else {
