@@ -1,0 +1,167 @@
+{
+   "action": {
+      "default_title": "Apri Release Cockpit"
+   },
+   "background": {
+      "service_worker": "background.js",
+      "type": "module"
+   },
+   "commands": {
+      "data-export": {
+         "description": "Data Export"
+      },
+      "data-import": {
+         "description": "Data Import"
+      },
+      "event-monitor": {
+         "description": "Event Monitor"
+      },
+      "explore-api": {
+         "description": "Explore API"
+      },
+      "field-creator": {
+         "description": "Field Creator"
+      },
+      "limits": {
+         "description": "Org Limits"
+      },
+      "link-dev": {
+         "description": "Open Developer Console"
+      },
+      "link-home": {
+         "description": "Open Home Page"
+      },
+      "link-setup": {
+         "description": "Open Setup"
+      },
+      "metadata-retrieve": {
+         "description": "Retrieve Metadata"
+      },
+      "open-export-autocomplete": {
+         "description": "Fields suggestion in Data Export"
+      },
+      "open-export-execute": {
+         "description": "Run Query in Data Export"
+      },
+      "open-popup": {
+         "description": "Open popup"
+      },
+      "options": {
+         "description": "Options"
+      },
+      "rest-explore": {
+         "description": "REST Explore"
+      },
+      "release-cockpit": {
+         "description": "Release Manager Cockpit (GO/NO-GO)"
+      }
+   },
+   "content_scripts": [
+      {
+         "all_frames": true,
+         "css": [
+            "button.css",
+            "inspect-inline.css"
+         ],
+         "js": [
+            "button.js",
+            "inspect-inline.js"
+         ],
+         "matches": [
+            "https://*.salesforce.com/*",
+            "https://*.salesforce-setup.com/*",
+            "https://*.visual.force.com/*",
+            "https://*.vf.force.com/*",
+            "https://*.lightning.force.com/*",
+            "https://*.cloudforce.com/*",
+            "https://*.visualforce.com/*",
+            "https://*.sfcrmapps.cn/*",
+            "https://*.sfcrmproducts.cn/*",
+            "https://*.salesforce.mil/*",
+            "https://*.visual.force.mil/*",
+            "https://*.vf.force.mil/*",
+            "https://*.lightning.force.mil/*",
+            "https://*.cloudforce.mil/*",
+            "https://*.visualforce.mil/*",
+            "https://*.crmforce.mil/*",
+            "https://*.lightning.force.com.mcas.ms/*",
+            "https://*.force.com/*",
+            "https://*.builder.salesforce-experience.com/*"
+         ]
+      }
+   ],
+   "description": "Strumenti per Release Manager Salesforce: GO/NO-GO, monitor deploy, pacchetto release, snapshot drift e log esportabili.",
+   "host_permissions": [
+      "http://127.0.0.1/*",
+      "http://localhost/*",
+      "https://*.builder.salesforce-experience.com/*",
+      "https://*.cloudforce.com/*",
+      "https://*.cloudforce.mil/*",
+      "https://*.crmforce.mil/*",
+      "https://*.force.com.mcas.ms/*",
+      "https://*.force.com/*",
+      "https://*.force.mil/*",
+      "https://*.salesforce-setup.com/*",
+      "https://*.salesforce.com/*",
+      "https://*.salesforce.mil/*",
+      "https://*.sfcrmapps.cn/*",
+      "https://*.sfcrmproducts.cn/*",
+      "https://*.visualforce.com/*",
+      "https://*.visualforce.mil/*"
+   ],
+   "icons": {
+      "128": "icon128.png"
+   },
+   "incognito": "split",
+   "manifest_version": 3,
+   "minimum_chrome_version": "88",
+   "name": "Salesforce Release Manager Cockpit",
+   "permissions": [
+      "cookies",
+      "tabs"
+   ],
+   "version": "0.1.0",
+   "version_name": "0.1",
+   "web_accessible_resources": [
+      {
+         "extension_ids": [],
+         "matches": [
+            "https://*.salesforce.com/*",
+            "https://*.salesforce-setup.com/*",
+            "https://*.visual.force.com/*",
+            "https://*.vf.force.com/*",
+            "https://*.lightning.force.com/*",
+            "https://*.cloudforce.com/*",
+            "https://*.visualforce.com/*",
+            "https://*.sfcrmapps.cn/*",
+            "https://*.sfcrmproducts.cn/*",
+            "https://*.salesforce.mil/*",
+            "https://*.visual.force.mil/*",
+            "https://*.vf.force.mil/*",
+            "https://*.lightning.force.mil/*",
+            "https://*.cloudforce.mil/*",
+            "https://*.visualforce.mil/*",
+            "https://*.crmforce.mil/*",
+            "https://*.lightning.force.com.mcas.ms/*",
+            "https://*.force.com/*",
+            "https://*.builder.salesforce-experience.com/*"
+         ],
+         "resources": [
+            "popup.html",
+            "data-export.html",
+            "data-import.html",
+            "inspect.html",
+            "metadata-retrieve.html",
+            "metadata-retrieve-legacy.html",
+            "explore-api.html",
+            "rest-explore.html",
+            "limits.html",
+            "inject.js",
+            "field-creator.html",
+            "options.html",
+            "event-monitor.html",
+            "release-cockpit.html"
+         ]
+      }
+   ]
+}

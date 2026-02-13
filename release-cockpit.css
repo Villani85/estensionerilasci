@@ -1,0 +1,139 @@
+/* Release Manager Cockpit - UI semplice e leggibile */
+:root{
+  --rc-max: 1280px;
+}
+body{
+  background: #f8fafc;
+}
+.rc-wrap{
+  max-width: var(--rc-max);
+  margin: 0 auto;
+  padding: 12px;
+}
+.rc-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 12px;
+}
+.rc-title{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.rc-title h1{
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.rc-sub{
+  color:#475569;
+  line-height:1.3;
+}
+.rc-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap: wrap;
+  justify-content:flex-end;
+}
+.rc-card{
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+.rc-card .slds-card__header{
+  background: white;
+}
+.rc-card .slds-card__body{
+  background: white;
+}
+.rc-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .8rem;
+}
+.rc-badge--go{ background:#dcfce7; color:#166534; }
+.rc-badge--nogo{ background:#fee2e2; color:#991b1b; }
+.rc-badge--warn{ background:#ffedd5; color:#9a3412; }
+.rc-kpi{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 840px){
+  .rc-kpi{ grid-template-columns: 1fr; }
+}
+.rc-kpiBox{
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+}
+.rc-kpiBox .label{
+  color:#475569;
+  font-size: .8rem;
+}
+.rc-kpiBox .value{
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-top: 2px;
+}
+.rc-muted{ color:#64748b; }
+.rc-mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.rc-tableWrap{
+  overflow:auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.rc-tableWrap table{
+  min-width: 920px;
+}
+.rc-inlineHelp{
+  border-left: 4px solid #60a5fa;
+  background: #eff6ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.rc-pillRow{
+  display:flex;
+  gap:8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.rc-pill{
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: .8rem;
+}
+.rc-logBox{
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 10px;
+  overflow:auto;
+  max-height: 340px;
+}
+.rc-logLine{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: .8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.rc-danger{
+  color:#b91c1c;
+  font-weight:700;
+}
+.rc-success{
+  color:#166534;
+  font-weight:700;
+}
+.rc-warn{
+  color:#9a3412;
+  font-weight:700;
+}
